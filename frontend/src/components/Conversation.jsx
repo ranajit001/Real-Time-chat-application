@@ -2,7 +2,6 @@ import { useEffect, useRef } from "react";
 import { formatDay, formatLastSeen, formatTime } from "../pages/chat/format.js";
 import Avatar from "./Avatar.jsx";
 import Composer from "./Composer.jsx";
-import Icon from "./Icon.jsx";
 import PersonLabel from "./PersonLabel.jsx";
 
 export default function Conversation({
@@ -29,7 +28,7 @@ export default function Conversation({
     <section className="conversation">
       <header className="conversation-top">
         <button className="icon-button back" onClick={onBack} aria-label="Back to chats">
-          <Icon name="back" />
+          <i className="fa-solid fa-chevron-left" />
         </button>
         <Avatar name={selectedUser.username} src={selectedUser.profilePic} online={isOnline} />
         <PersonLabel
@@ -77,7 +76,7 @@ function Attachment({ url, onLoad }) {
   if (url.endsWith(".pdf")) {
     return (
       <a href={url} target="_blank" rel="noreferrer" className="file-link">
-        <Icon name="file" /> Open PDF
+        <i className="fa-solid fa-file" /> Open PDF
       </a>
     );
   }

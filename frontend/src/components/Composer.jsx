@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { API_URL } from "../api.js";
-import Icon from "./Icon.jsx";
 
 // The same file rules as the backend
 const ALLOWED_TYPES = ["image/png", "image/jpeg", "application/pdf", "video/mp4", "video/mpeg"];
@@ -88,10 +87,10 @@ export default function Composer({ user, selectedUser, connected, onSend }) {
         <ul className="picked">
           {files.map((file, index) => (
             <li key={index}>
-              <Icon name="file" />
+              <i className="fa-solid fa-file" />
               <span>{file.name}</span>
               <button onClick={() => removeFile(file)} disabled={sending} aria-label={`Remove ${file.name}`}>
-                <Icon name="close" size={14} />
+                <i className="fa-solid fa-xmark" />
               </button>
             </li>
           ))}
@@ -100,7 +99,7 @@ export default function Composer({ user, selectedUser, connected, onSend }) {
 
       <div className="composer-row">
         <label className="icon-button attach" title="Attach files">
-          <Icon name="attach" />
+          <i className="fa-solid fa-paperclip" />
           <input
             type="file"
             multiple
@@ -125,7 +124,7 @@ export default function Composer({ user, selectedUser, connected, onSend }) {
           disabled={sending || !connected || (!text.trim() && files.length === 0)}
           aria-label="Send"
         >
-          <Icon name="send" />
+          <i className="fa-solid fa-arrow-up" />
         </button>
       </div>
       <style href="composer" precedence="component">{css}</style>

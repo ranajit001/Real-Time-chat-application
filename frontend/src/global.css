@@ -77,3 +77,5 @@ button.text-link:hover:not(:disabled) { text-decoration: underline; }
   transition: background 0.15s, color 0.15s;
 }
 .icon-button:hover:not(:disabled) { background: var(--raised); color: var(--ink); }
+
+.fa-solid { font-size: 1.1rem; }

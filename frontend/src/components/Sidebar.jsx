@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { formatLastSeen, formatTime } from "../pages/chat/format.js";
 import Avatar from "./Avatar.jsx";
-import Icon from "./Icon.jsx";
 import Logo from "./Logo.jsx";
 import PersonLabel from "./PersonLabel.jsx";
 
@@ -55,7 +54,7 @@ export default function Sidebar({
       <Logo />
 
       <div className="search">
-        <Icon name="search" size={18} />
+        <i className="fa-solid fa-magnifying-glass" />
         <input
           value={searchText}
           onChange={handleSearch}
@@ -65,7 +64,7 @@ export default function Sidebar({
         />
         {searchText && (
           <button onClick={() => setSearchText("")} aria-label="Clear search">
-            <Icon name="close" size={16} />
+            <i className="fa-solid fa-xmark" />
           </button>
         )}
       </div>
@@ -113,7 +112,7 @@ export default function Sidebar({
         <Avatar name={user.username} src={user.profilePic} />
         <PersonLabel name={user.name} detail={`@${user.username}`} />
         <button className="icon-button" onClick={onLogout} aria-label="Log out" title="Log out">
-          <Icon name="logout" />
+          <i className="fa-solid fa-right-from-bracket" />
         </button>
       </div>
       <style href="sidebar" precedence="component">{css}</style>
