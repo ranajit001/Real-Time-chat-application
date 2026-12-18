@@ -194,7 +194,7 @@ const sendResetEmail =   async (req, res) => {
 
         // Send email with the reset link
         await transporter.sendMail({
-            from: `"👋ECHOSPERE Support Team  <${process.env.NODE_MAILER_ADMIN_EMAI}>`,
+            from: `"CHITCHAT Support Team  <${process.env.NODE_MAILER_ADMIN_EMAI}>`,
             to: user.email, // Send to the user requesting the reset
             subject: "Password Reset Request",
             text: `Click the link to reset your password: ${resetLink}, valid for 10 munite`,

@@ -1,0 +1,41 @@
+.landing {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 3rem);
+}
+
+.landing-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.75rem 0;
+}
+
+.landing-main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-bottom: 3rem;
+}
+
+.landing h1 { font-size: clamp(2.7rem, 5.6vw, 4.6rem); }
+.landing-copy p { max-width: 40ch; margin: 1.4rem 0 2rem; color: var(--muted); font-size: 1.12rem; }
+
+.landing-panel {
+  display: grid;
+  align-items: center;
+  min-height: min(34rem, 70dvh);
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  border-radius: 1.75rem;
+  background: var(--pine);
+}
+
+@media (max-width: 48rem) {
+  .landing-main { grid-template-columns: minmax(0, 1fr); align-content: start; padding-top: 1.5rem; }
+  .landing-panel { min-height: 0; padding-block: 2rem; }
+}

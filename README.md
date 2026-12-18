@@ -24,11 +24,14 @@ Real-Time-chat-application/
 │  ├─ public/         # Static assets
 │  └─ app.js         # Server entry point
 ├─ frontend/
-│  ├─ chat/          # Chat interface
-│  ├─ login/         # Authentication pages
-│  ├─ signup/        # Registration pages
-│  ├─ socket/        # Client socket config
+│  ├─ public/        # Favicon and Netlify redirects
+│  ├─ src/
+│  │  ├─ pages/      # One folder per page, each with its .jsx and .css
+│  │  ├─ components/ # UI parts, each with its styles at the bottom
+│  │  ├─ global.css  # Colors, fonts and buttons
+│  │  └─ api.js      # Backend address
 │  └─ index.html     # Entry point
+├─ netlify.toml      # Frontend build settings
 ```
 
 ## Video Walkthrough of the project
@@ -80,7 +83,10 @@ npm start
 
 # Frontend
 cd ../frontend
-# Open index.html in browser
+npm install
+# Optional: use a local backend instead of the deployed one
+cp .env.example .env
+npm run dev
 ```
 
 ## Environment Variables
@@ -148,7 +154,7 @@ POST /api/verify/otp - Verify email OTP
 
 ## Technology Stack
 - **Frontend**
-  - HTML5, CSS3, JavaScript
+  - React, React Router, Vite
   - Socket.IO Client
   - File Upload with preview
 

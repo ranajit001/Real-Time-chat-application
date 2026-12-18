@@ -1,0 +1,13 @@
+.otp-code { position: relative; }
+.otp-boxes { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.5rem; }
+.otp-boxes span {
+  display: grid;
+  place-items: center;
+  height: 3.6rem;
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  font: 600 1.5rem/1 var(--display);
+}
+.otp-code input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: text; }
+.otp-code:has(input:focus) .otp-next { border-color: var(--link); box-shadow: 0 0 0 4px var(--ring); }
+.otp-page form .text-link { justify-self: center; }
