@@ -177,7 +177,10 @@ const sendResetEmail =   async (req, res) => {
         // Generate reset token (valid for 20 minutes)
         const resetToken = jwt.sign({id:user._id, email: user.email, role:user.role },process.env.JWT_SECRET, {expiresIn: "10m"});
 
-        const resetLink = `https://real-time-chat-application-mq1s.onrender.com/users/reset_password/${resetToken}`;
+        // Address of this backend, so the link opens the same server that sent it
+        const backendUrl = process.env.BACKEND_URL?.trim().replace(/\/$/, "");
+        if (!backendUrl) throw new Error("BACKEND_URL is missing in .env");
+        const resetLink = `${backendUrl}/users/reset_password/${resetToken}`;
         // Configure mail transport
         const transporter = nodemailer.createTransport({
             host: "smtp.gmail.com",
@@ -244,7 +247,12 @@ const newPassPost = async (req, res) => {
         );
 
         if (updatedUser) {
-            return res.status(200).json({ message: "Password reset successful! Please login." });
+            // The reset page sends the user here; without FRONTEND_URL it only shows a message
+            const frontendUrl = process.env.FRONTEND_URL?.trim().replace(/\/$/, "");
+            return res.status(200).json({
+                message: "Password reset successful! Please login.",
+                loginUrl: frontendUrl ? `${frontendUrl}/login` : null,
+            });
         } else {
             return res.status(404).json({ message: "User not found. Please try again later." });
         }
