@@ -2,7 +2,7 @@
 
 A real-time chat app with private messages, file sharing, and voice and video calls. It is a full-stack project built with React, Node.js, Socket.IO, MongoDB and WebRTC.
 
-**Live app:** https://fastidious-lollipop-f9875b.netlify.app/
+**Live app:** chitchatlive.netlify.app/
 
 > The backend runs on a free server that sleeps when nobody uses it. The first visit may take 1 to 2 minutes to load.
 
