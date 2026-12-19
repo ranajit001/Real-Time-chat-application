@@ -24,7 +24,11 @@
 }
 
 .landing h1 { font-size: clamp(2.7rem, 5.6vw, 4.6rem); }
-.landing-copy p { max-width: 40ch; margin: 1.4rem 0 2rem; color: var(--muted); font-size: 1.12rem; }
+.landing-copy p { max-width: 40ch; margin: 1.4rem 0; color: var(--muted); font-size: 1.12rem; }
+.landing-copy small { display: block; margin-top: 1rem; color: var(--muted); font-size: 0.88rem; }
+
+.landing-features { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; margin-bottom: 2rem; font-weight: 600; }
+.landing-features i { margin-right: 0.35rem; color: var(--link); }
 
 .landing-panel {
   display: grid;

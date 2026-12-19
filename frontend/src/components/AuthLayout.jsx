@@ -14,6 +14,7 @@ export default function AuthLayout({ className, title, intro, talk, children, fo
           <p className="auth-intro">{intro}</p>
           {children}
           <p className="auth-footer">{footer}</p>
+          <small className="auth-note">The server may take 1 to 2 minutes to start on your first visit.</small>
         </div>
       </main>
       <style href="auth-layout" precedence="component">{css}</style>
@@ -47,6 +48,7 @@ const css = `
 .auth-body form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
 .auth-footer { margin-top: 0.75rem; color: var(--muted); font-size: 0.95rem; }
 .auth-footer a { font-weight: 600; }
+.auth-note { display: block; margin-top: 1.5rem; color: var(--muted); font-size: 0.85rem; }
 @media (max-width: 48rem) {
   .auth { grid-template-columns: minmax(0, 1fr); }
   .auth-aside { display: none; }

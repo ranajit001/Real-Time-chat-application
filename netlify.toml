@@ -2,3 +2,7 @@
   base = "frontend"
   command = "npm run build"
   publish = "dist"
+
+# Netlify has no .env file, so the live site gets its backend address here
+[build.environment]
+  VITE_API_URL = "https://real-time-chat-application-mq1s.onrender.com"

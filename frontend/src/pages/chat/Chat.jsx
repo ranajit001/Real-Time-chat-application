@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { io } from "socket.io-client";
 import { API_URL } from "../../api.js";
+import Call from "../../components/Call.jsx";
 import Conversation from "../../components/Conversation.jsx";
 import Sidebar from "../../components/Sidebar.jsx";
 import "./Chat.css";
@@ -115,7 +116,7 @@ export default function Chat({ user, onLogout }) {
     <div className={selectedUser ? "chat chat-open" : "chat"}>
       {!connected && (
         <p className="connection" role="status">
-          Connecting… this can take up to a minute if the server was asleep.
+          Connecting… the server may take 1 to 2 minutes to start.
         </p>
       )}
 
@@ -149,6 +150,8 @@ export default function Chat({ user, onLogout }) {
           <p>Choose someone on the left, or search for a username to start talking.</p>
         </section>
       )}
+
+      {connected && <Call socket={socketRef.current} selectedUser={selectedUser} />}
     </div>
   );
 }

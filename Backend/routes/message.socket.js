@@ -122,9 +122,20 @@ socket.on("sendPrivateMessage", async (messageData) => {
   
 
 
+    // Voice and video calls: pass the "offer", "answer" or "end" to the other user. The voice and video do not come here.
+    socket.on("call", (data) => {
+        const socketId = reciver_username_socketMap.get(data?.to);
+        if (socketId) io.to(socketId).emit("call", { ...data, from: my_username });
+        else socket.emit("call", { from: data?.to, type: "end", reason: "offline" });
+    });
+
+
+
     socket.on("disconnect", async() => {
         console.log(`User disconnected: ${my_id}, socket ID: ${socket.id}`);
         await update_last_seen(my_id)
+        // After a page refresh the same user already has a newer socket, so keep them online
+        if (reciver_username_socketMap.get(reciver_username) !== socket.id) return;
         sender_id_SocketMap.delete(my_id);  //deleting my id as sender
         reciver_username_socketMap.delete(reciver_username);  //deleting my username as reciver
         io.emit('userOffline', {  username: socket.user.username });

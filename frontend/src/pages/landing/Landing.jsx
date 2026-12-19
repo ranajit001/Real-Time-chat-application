@@ -8,7 +8,7 @@ const TALK = [
   "yes. there’s a goose on the platform",
   "a what",
   "it has a ticket",
-  "photo or it didn’t happen",
+  "video call me right now",
 ];
 
 export default function Landing({ user }) {
@@ -23,12 +23,18 @@ export default function Landing({ user }) {
         <div className="landing-copy">
           <h1>Say it while it’s still funny.</h1>
           <p>
-            ChitChat delivers your messages the moment you send them, along with the
-            photos, videos and PDFs that go with the story.
+            Message your friends in real time. When typing isn’t enough, start a voice or
+            video call right from the chat.
           </p>
+          <ul className="landing-features">
+            <li><i className="fa-solid fa-message" /> Messages and files</li>
+            <li><i className="fa-solid fa-phone" /> Voice calls</li>
+            <li><i className="fa-solid fa-video" /> Video calls</li>
+          </ul>
           <Link to={user ? "/chat" : "/signup"} className="button">
             {user ? "Open your chats" : "Create an account"}
           </Link>
+          <small>The server may take 1 to 2 minutes to start on your first visit.</small>
         </div>
         <div className="landing-panel">
           <TalkBubbles lines={TALK} />
