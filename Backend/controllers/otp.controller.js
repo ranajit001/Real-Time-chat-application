@@ -1,7 +1,7 @@
 import { OTP_Model } from "../models/otp.model.js";
 import { UserModel } from "../models/user.model.js";
 import { generate_Credentials } from "./user.controller.js"; //from controller
-import nodemailer from 'nodemailer'
+import sendEmail from '../configs/sendEmail.js';
 const generateToken = (user) => jwt.sign({_id:user._id,username:user.username, email: user.email, role:user.role }, process.env.JWT_SECRET);
 
 
@@ -17,9 +17,9 @@ const verifyOTP = async(req,res)=>{
         if(!validatin)
                 return res.status(400).json({message:'user not found'});
         if(validatin.otp == otp){
-            const usernameOrEmail = email;
-            const password = 'from_verify_otp'
-            const details = await generate_Credentials(usernameOrEmail, password);
+            const user = await UserModel.findOne({ email });
+            if(!user) return res.status(404).json({message:'user not found'});
+            const details = generate_Credentials(user);
             res.status(200).send(details);//for proper correct output
          }else
          res.status(401).json({message:'invalid otp...'}) 
@@ -67,16 +67,6 @@ const createOtp = async (email) => {
 
 const send_email_with_otp = async (email, otp) => {
     try {
-        const transporter = nodemailer.createTransport({
-            host: "smtp.gmail.com",
-            port: 587,
-            secure: false,
-            auth: {
-                user: process.env.NODE_MAILER_ADMIN_EMAIL,
-                pass: process.env.NODE_MAILER_ADMIN_PASS,
-            },
-        });
-
         const htmlTemplate = `
             <!DOCTYPE html>
             <html>
@@ -153,12 +143,7 @@ const send_email_with_otp = async (email, otp) => {
             </html>
         `;
 
-        await transporter.sendMail({
-            from: `"👋 Support Team" <${process.env.NODE_MAILER_ADMIN_EMAIL}>`,
-            to: email,
-            subject: "Verify Your Email Address",
-            html: htmlTemplate
-        });
+        await sendEmail(email, "Verify Your Email Address", htmlTemplate);
 
         return "OTP sent successfully";
     } catch (error) {

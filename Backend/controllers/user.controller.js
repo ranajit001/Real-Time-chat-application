@@ -1,7 +1,7 @@
 import { UserModel } from '../models/user.model.js';
 import argon2 from 'argon2';
 import jwt from 'jsonwebtoken';
-import  nodemailer from 'nodemailer';
+import sendEmail from '../configs/sendEmail.js';
 import dotnv from 'dotenv';
 import cloudinary from '../configs/cloudinary.js';
 dotnv.config()
@@ -33,16 +33,14 @@ const register = async (req, res) => {
         });
 
             //passing email to otp creator to create OTP and send via email
-        const response = await createOtp(email); 
-            if(response === "OTP sent successfully") {
-                    res.status(201).json({response});
-            } else {
-                // If OTP creation/sending failed
-                await UserModel.findByIdAndDelete(user._id); // Rollback user creation
-                return res.status(400).json({ 
-                    message: "Sonething went wrong. Please Signup again again." 
-                });
-            }
+        try {
+            const response = await createOtp(email);
+            res.status(201).json({response});
+        } catch (error) {
+            // The email failed, so delete the new account. Then the user can sign up again.
+            await UserModel.findByIdAndDelete(user._id);
+            res.status(500).json({ message: "We couldn't send the code. Please sign up again." });
+        }
 
     } catch (error) {
         console.error(`Error from user signup:`, error);
@@ -72,59 +70,35 @@ const register = async (req, res) => {
 const login = async (req, res) => {
     try {
         const { usernameOrEmail, password } = req.body;
-        const details = await generate_Credentials(usernameOrEmail, password);
-        res.status(200).send(details); //for proper correct output
-    } catch (e) {
-        res.status(e.status || 500).send({ message: e.message }); // any error catch here
-    }
-};
-//seperated from log in because i need to use it insde otp verificaltion page also for direct redirection to chat
-export const generate_Credentials = async (usernameOrEmail, password) => {
-    try {
-            let user = null;
-         if(password !== 'from_verify_otp'){ // because already verified in otp validation function 
-                 user = await UserModel.findOne({
-                     $or: [
-                        { email: usernameOrEmail },
-                        { username: usernameOrEmail }
-                    ]
-                });
 
-                if (!user) {
-                    const error = new Error("User not found...");
-                    error.status = 404; 
-                    throw error;
-                }
+        const user = await UserModel.findOne({
+            $or: [
+                { email: usernameOrEmail },
+                { username: usernameOrEmail }
+            ]
+        });
+        if (!user) return res.status(404).json({ message: "User not found..." });
 
-                const verify = await argon2.verify(user.password, password);
-                if (!verify) {
-                    const error = new Error("Invalid credentials");
-                    error.status = 401;  
-                    throw error;
-                }
-            }
-            else{
-                    user = await UserModel.findOne({email:usernameOrEmail}) // email coming from veriy otp function 
-            }
+        const verify = await argon2.verify(user.password, password);
+        if (!verify) return res.status(401).json({ message: "Invalid credentials" });
 
-        const token = generateToken(user);
-
-        return {
-            name: user.name,
-            username: user.username,
-            email: user.email,
-            profilePic: user.profilePic,
-            token
-        };
-
+        res.status(200).json(generate_Credentials(user));
     } catch (error) {
         console.error("Error in User login:", error);
-        if (!error.status) error.status = 500; 
-        throw error;
+        res.status(500).json({ message: "Internal server error" });
     }
 };
 
-
+// What the frontend gets after login. The OTP page also uses it, so the user goes straight to the chat.
+export const generate_Credentials = (user) => {
+    return {
+        name: user.name,
+        username: user.username,
+        email: user.email,
+        profilePic: user.profilePic,
+        token: generateToken(user)
+    };
+};
 
 
 
@@ -181,25 +155,11 @@ const sendResetEmail =   async (req, res) => {
         const backendUrl = process.env.BACKEND_URL?.trim().replace(/\/$/, "");
         if (!backendUrl) throw new Error("BACKEND_URL is missing in .env");
         const resetLink = `${backendUrl}/users/reset_password/${resetToken}`;
-        // Configure mail transport
-        const transporter = nodemailer.createTransport({
-            host: "smtp.gmail.com",
-            port: 587,
-            secure: false,
-            auth: {
-                user: process.env.NODE_MAILER_ADMIN_EMAIL,
-                pass: process.env.NODE_MAILER_ADMIN_PASS,
-            },
-        });
-
-        // Send email with the reset link
-        await transporter.sendMail({
-            from: `"CHITCHAT Support Team  <${process.env.NODE_MAILER_ADMIN_EMAI}>`,
-            to: user.email, // Send to the user requesting the reset
-            subject: "Password Reset Request",
-            text: `Click the link to reset your password: ${resetLink}, valid for 10 munite`,
-            // html: `<p>Click <a href="${resetLink}">here</a> to reset your password.</p><p>This link will expire in 10 minutes.</p>`,
-        });
+        await sendEmail(
+            user.email,
+            "Password Reset Request",
+            `<p>Click <a href="${resetLink}">here</a> to reset your password.</p><p>This link works for 10 minutes.</p>`
+        );
 
         res.status(200).json({message:"Password reset link sent to your email."});
     } catch (error) {

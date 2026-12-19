@@ -80,7 +80,7 @@ To see live messages and calls, log in as user 1 in your normal browser window a
 | Calls | WebRTC |
 | Login and passwords | JWT, argon2 |
 | Files | Multer, Cloudinary |
-| Emails | Nodemailer |
+| Emails | Brevo |
 | Hosting | Netlify (frontend), Render (backend), MongoDB Atlas (database) |
 
 ## How it works
@@ -104,7 +104,7 @@ A public Google STUN server helps each browser find its own public address. Ther
 
 ## Run it locally
 
-You need Node.js, a MongoDB database, a Cloudinary account, and a Gmail account with an app password for sending emails.
+You need Node.js, a MongoDB database, a Cloudinary account, and a Brevo account with a verified sender email.
 
 **1. Get the code**
 
@@ -142,8 +142,8 @@ Open http://localhost:5173.
 | `MONGO_URI` | MongoDB connection string |
 | `JWT_SECRET` | Any long random text, used to sign logins |
 | `PORT` | Backend port, for example `3300` |
-| `NODE_MAILER_ADMIN_EMAIL` | Gmail address that sends the emails |
-| `NODE_MAILER_ADMIN_PASS` | App password for that Gmail account |
+| `BREVO_API_KEY` | API key from your Brevo account |
+| `BREVO_SENDER_EMAIL` | Email address that sends the emails, verified in Brevo |
 | `CLOUDINARY_CLOUD_NAME` | From your Cloudinary dashboard |
 | `CLOUDINARY_API_KEY` | From your Cloudinary dashboard |
 | `CLOUDINARY_API_SECRET` | From your Cloudinary dashboard |
