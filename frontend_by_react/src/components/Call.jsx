@@ -226,11 +226,12 @@ const css = `
 .call-bar .call-end { background: #c9402c; }
 .call video { position: absolute; width: 1px; height: 1px; opacity: 0; }
 
-.call-video { inset: 1.25rem; display: flex; flex-direction: column; max-width: none; }
+.call-video { --bar-bottom: calc(var(--badge-space) - 1.25rem); inset: 1.25rem; display: flex; flex-direction: column; max-width: none; }
 .call-video .their-video { position: static; flex: 1; width: 100%; min-height: 0; opacity: 1; background: #08261f; object-fit: contain; }
+.call-video .call-bar { padding-bottom: var(--bar-bottom); }
 .call-video .my-video {
   right: 1rem;
-  bottom: 4.75rem;
+  bottom: calc(var(--bar-bottom) + 4.05rem);
   width: clamp(6.5rem, 18vw, 13rem);
   height: auto;
   border: 2px solid #fff;
@@ -241,6 +242,6 @@ const css = `
 
 @media (max-width: 48rem) {
   .call-buttons { top: 0.75rem; right: 0.9rem; }
-  .call-video { inset: 0; border-radius: 0; }
+  .call-video { --bar-bottom: var(--badge-space); inset: 0; border-radius: 0; }
 }
 `;
