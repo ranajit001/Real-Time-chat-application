@@ -17,6 +17,7 @@
   --mine: light-dark(#0f4a3c, #1b5f4e);
   --ring: light-dark(#0f4a3c2e, #7fd6ba40);
   --online: #23a26d;
+  --badge-space: 4rem; /* height of the "Powered by Netlify" badge, bottom right. Keep buttons above it */
   --error: light-dark(#ad2c1b, #ff9d8c);
   --success: light-dark(#116a48, #79d9ae);
   --display: "Bricolage Grotesque Variable", system-ui, sans-serif;

@@ -133,7 +133,7 @@ export default function Composer({ user, selectedUser, connected, onSend }) {
 }
 
 const css = `
-.composer { width: 100%; max-width: 54rem; margin: 0 auto; padding: 0.5rem 1rem 1rem; }
+.composer { width: 100%; max-width: 54rem; margin: 0 auto; padding: 0.5rem 1rem calc(var(--badge-space) - 0.75rem); }
 .composer-error { margin-bottom: 0.6rem; color: var(--error); font-size: 0.94rem; font-weight: 550; }
 .composer-row {
   display: flex;
@@ -167,4 +167,8 @@ const css = `
 .picked li { flex: none; display: flex; align-items: center; gap: 0.5rem; max-width: 14rem; padding: 0.35rem; border-radius: 0.75rem; background: var(--raised); font-size: 0.85rem; }
 .picked span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .picked button { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 0.5rem; }
+
+@media (max-width: 48rem) {
+  .composer { padding-bottom: var(--badge-space); }
+}
 `;

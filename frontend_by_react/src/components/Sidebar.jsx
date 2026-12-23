@@ -168,4 +168,8 @@ const css = `
   text-align: center;
 }
 .me { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 0.7rem 0.25rem; }
+
+@media (max-width: 48rem) {
+  .me { padding-bottom: calc(var(--badge-space) - 0.75rem); }
+}
 `;
